@@ -137,9 +137,13 @@
       var(--light-blue) 50%,
       transparent 90%
     );
+
+    
   }
 
-  .pointer-image {
+
+
+  .pointer-image, .glow{
     display: none;
   }
 
