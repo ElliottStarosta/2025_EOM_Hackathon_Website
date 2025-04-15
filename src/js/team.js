@@ -1,4 +1,3 @@
-// Updated JavaScript
 document.querySelectorAll('.team-member').forEach(member => {
   member.addEventListener('click', (e) => {
     e.preventDefault();

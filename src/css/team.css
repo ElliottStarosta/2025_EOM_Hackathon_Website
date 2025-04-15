@@ -42,15 +42,30 @@
   overflow: hidden;
   border: 2px solid var(--light-blue);
   transition: all 0.3s var(--ease-out-quad);
+  cursor: pointer;
   
+}
+
+
+.member-icon:hover {
+  transform: scale(1.1);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 20px rgba(0, 191, 255, 0.3);
 }
 
 
 .member-icon img {
   width: 100%;
   height: 100%;
-  object-fit:scale-down;
+  object-fit: cover;
+  transition: inherit; /* Inherits parent's transition */
 }
+
+
+.member-icon:hover img {
+  transform: scale(1.05);
+}
+
 
 .member-card {
   position: absolute;
@@ -69,14 +84,29 @@
   box-shadow: 0 10px 30px rgba(0,0,0,0.2);
   filter: drop-shadow(0 0 25px var(--light-blue));
 }
-
 .team-member.active .member-card {
   width: 300px;
   height: auto;
   opacity: 1;
-  padding: 80px 1.5rem 1.5rem; /* Added top padding for image */
+  padding: 80px 1.5rem 1.5rem;
   border: 1px solid var(--light-blue);
 }
+
+.team-member.active .member-icon {
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  top: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  border-width: 3px;
+  box-shadow: 0 0 30px var(--light-blue);
+}
+
+
+
+
 
 .card-image {
   width: 100px;
@@ -96,7 +126,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.3s ease;
 }
+
 
 .member-card h3 {
   color: var(--accent-color);

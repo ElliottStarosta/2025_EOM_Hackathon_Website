@@ -213,6 +213,14 @@ document.querySelectorAll('.faq-question').forEach(item => {
 // Create a timeline
 const heroTl = gsap.timeline();
 
+heroTl.from(".hero-container .signup-button", {
+  y: "100%",
+  opacity: 0,
+  duration: 2,
+  ease: "back.out(2)",
+  rotation: 40
+}, "start"); // Also starts at "start"
+
 // Animate container and button together
 heroTl.from(".hero-container", {
   y: "50%",
@@ -221,13 +229,7 @@ heroTl.from(".hero-container", {
   ease: "back.out(1.7)"
 }, "start"); // Label: "start"
 
-heroTl.from(".hero-container .signup-button", {
-  y: "100%",
-  opacity: 0,
-  duration: 1.6,
-  ease: "back.out(1.7)",
-  rotation: -20
-}, "start"); // Also starts at "start"
+
 
 // Animate other children (excluding button)
 heroTl.from(".hero-container > *:not(.signup-button)", {
