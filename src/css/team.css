@@ -32,6 +32,7 @@
 .team-member {
   position: relative;
   cursor: pointer;
+
 }
 
 .member-icon {
@@ -41,7 +42,7 @@
   overflow: hidden;
   border: 2px solid var(--light-blue);
   transition: all 0.3s var(--ease-out-quad);
-  filter: drop-shadow(0 0 15px var(--light-blue));
+  
 }
 
 
