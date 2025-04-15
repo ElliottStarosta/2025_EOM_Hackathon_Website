@@ -250,21 +250,47 @@ heroTl.from(".hero-container img[alt='Hackathon Pointer']", {
 
 
 
-const navTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+// Create a function to check if mobile
+function isMobile() {
+  return window.innerWidth <= 768; // Match your mobile breakpoint
+}
 
+// Only run nav animations if NOT mobile
+if (!isMobile()) {
+  const navTl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-// Header slides down
-navTl.from("header", {
-  y: -50,
-  opacity: 0,
-  duration: 1
-},"start");
+  // Header slides down
+  navTl.from("header", {
+    y: -50,
+    opacity: 0,
+    duration: 1
+  }, "start");
 
+  // Menu items stagger in
+  navTl.from("header ul li", {
+    y: -20,
+    opacity: 0,
+    duration: 0.7,
+    stagger: 0.2
+  }, "start+=0.5");
+}
 
-// Menu items stagger in
-navTl.from("header ul li", {
-  y: -20,
-  opacity: 0,
-  duration: 0.7,
-  stagger: 0.2
-}, "start+=0.5"); // Starts 0.2s after logo
+// Optional: Re-run check on resize (if you have a responsive site)
+window.addEventListener('resize', function() {
+  if (!isMobile() && !document.querySelector('header')._hasAnimation) {
+    // Recreate animations if resized to desktop
+    const navTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    navTl.from("header", {
+      y: -50,
+      opacity: 0,
+      duration: 1
+    }, "start");
+    navTl.from("header ul li", {
+      y: -20,
+      opacity: 0,
+      duration: 0.7,
+      stagger: 0.2
+    }, "start+=0.5");
+    document.querySelector('header')._hasAnimation = true;
+  }
+});
