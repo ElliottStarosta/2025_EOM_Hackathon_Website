@@ -1,9 +1,9 @@
 
 /* HERO SECTION */
 .hero {
-  margin-top: 50px;
+  margin-top: 30px;
   padding: 4rem 2rem;
-  min-height: calc(100vh - var(--header-height));
+  min-height: calc(90vh - var(--header-height));
   display: flex;
   align-items: center;
   justify-content: center;

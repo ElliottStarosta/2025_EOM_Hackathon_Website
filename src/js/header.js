@@ -209,7 +209,13 @@ document.querySelectorAll('.faq-question').forEach(item => {
 });
 
 
+// SCROLL TO TOP BUTTON
+const scrollButton = document.querySelector('.scroll-to-top');
+
+
+
 // HERO ANIMATION
+
 // Create a timeline
 const heroTl = gsap.timeline();
 
@@ -252,7 +258,7 @@ heroTl.from(".hero-container img[alt='Hackathon Pointer']", {
 
 // Create a function to check if mobile
 function isMobile() {
-  return window.innerWidth <= 768; // Match your mobile breakpoint
+  return window.innerWidth <= 768; // Match mobile breakpoint
 }
 
 // Only run nav animations if NOT mobile
@@ -275,7 +281,7 @@ if (!isMobile()) {
   }, "start+=0.5");
 }
 
-// Optional: Re-run check on resize (if you have a responsive site)
+//  Re-run check on resize
 window.addEventListener('resize', function() {
   if (!isMobile() && !document.querySelector('header')._hasAnimation) {
     // Recreate animations if resized to desktop
@@ -294,3 +300,4 @@ window.addEventListener('resize', function() {
     document.querySelector('header')._hasAnimation = true;
   }
 });
+

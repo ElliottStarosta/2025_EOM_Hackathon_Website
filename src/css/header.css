@@ -21,6 +21,7 @@ header {
   max-width: 1200px;
   margin: 0 auto;
   transition: all 400ms var(--ease-out-quad);
+  height: var(--header-height);
 
 }
 
