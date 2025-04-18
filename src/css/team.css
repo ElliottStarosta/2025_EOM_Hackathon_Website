@@ -69,8 +69,18 @@
   opacity: 0;
   transform: translateY(20px);
   z-index: 5;
-  position: relative;
+  position: absolute;
+  top: 75px; /* This centers it vertically with the member icons (150px/2) */
 }
+
+.prev-btn {
+  left: 0;
+}
+
+.next-btn {
+  right: 0;
+}
+
 
 .carousel-control:hover {
   background: var(--light-blue);
@@ -78,7 +88,6 @@
 }
 
 .carousel-control i {
-  
   font-size: 1.5rem;
 }
 
@@ -102,7 +111,12 @@
   overflow: visible;
   min-height: 240px; /* Ensure space for the expanded info */
   perspective: 1000px;
-  transition: all 0.3s ease, opacity 0.3s ease;
+  transition: all 0.3s ease, opacity 0.3s ease, z-index 0.01s;
+  z-index: 1;
+}
+
+.team-member.active {
+  z-index: 30; /* Higher than anything else to be ontop */
 }
 
 .member-icon {

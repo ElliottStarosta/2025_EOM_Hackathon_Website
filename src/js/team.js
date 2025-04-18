@@ -121,56 +121,178 @@ function updateMemberVisibility() {
   });
 }
   
-  /**
-   * Initialize scroll animations
-   */
-  function initScrollAnimations() {
-    // Animate section title and subtitle
-    const sectionTitle = teamSection.querySelector(".section-title");
-    const sectionSubtitle = teamSection.querySelector(".section-subtitle");
-    const carouselControls = teamSection.querySelectorAll(".carousel-control");
+/**
+ * Initialize scroll animations
+ */
+function initScrollAnimations() {
+  // Animate section title and subtitle
+  const sectionTitle = teamSection.querySelector(".section-title");
+  const sectionSubtitle = teamSection.querySelector(".section-subtitle");
+  const carouselControls = teamSection.querySelectorAll(".carousel-control");
+  
+  ScrollTrigger.create({
+    trigger: teamSection,
+    start: "top 75%",
+    onEnter: () => {
+      gsap.to(sectionTitle, {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: "power2.out"
+      });
+      
+      gsap.to(sectionSubtitle, {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        delay: 0.1,
+        ease: "power2.out"
+      });
+      
+      gsap.to(carouselControls, {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.1,
+        delay: 0.2,
+        ease: "power2.out"
+      });
+      
+      // Animate team members with stagger
+      gsap.to(teamMembers, {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.1,
+        delay: 0.3,
+        ease: "power2.out"
+      });
+      
+      // Animate indicator dots with a stagger effect
+      animateIndicatorDotsEntry();
+    },
+    once: true
+  });
+}
+
+/**
+ * Animate indicator dots entry
+ */
+function animateIndicatorDotsEntry() {
+  const dots = document.querySelectorAll(".indicator-dot");
+  
+  // Set initial state
+  gsap.set(dots, {
+    opacity: 0,
+    scale: 0.5,
+    y: 10
+  });
+  
+  // Animate dots appearing with a stagger
+  gsap.to(dots, {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    duration: 0.4,
+    stagger: 0.08,
+    delay: 0.5, // Start after team members animation
+    ease: "back.out(1.7)"
+  });
+}
+
+/**
+ * Create indicator dots
+ */
+function createIndicatorDots() {
+  indicatorDots.innerHTML = "";
+  
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement("div");
+    dot.classList.add("indicator-dot");
     
-    ScrollTrigger.create({
-      trigger: teamSection,
-      start: "top 75%",
-      onEnter: () => {
-        gsap.to(sectionTitle, {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: "power2.out"
-        });
-        
-        gsap.to(sectionSubtitle, {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          delay: 0.1,
-          ease: "power2.out"
-        });
-        
-        gsap.to(carouselControls, {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          stagger: 0.1,
-          delay: 0.2,
-          ease: "power2.out"
-        });
-        
-        // Animate team members with stagger
-        gsap.to(teamMembers, {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          stagger: 0.1,
-          delay: 0.3,
-          ease: "power2.out"
-        });
-      },
-      once: true
+    if (i === currentSlide) {
+      dot.classList.add("active");
+    }
+    
+    dot.addEventListener("click", () => {
+      if (isAnimating || i === currentSlide) return;
+      
+      // Animate the dot when clicked
+      gsap.fromTo(dot, 
+        { scale: 1 },
+        { 
+          scale: 1.2, 
+          duration: 0.2, 
+          ease: "power2.out",
+          onComplete: () => {
+            gsap.to(dot, { 
+              scale: 1, 
+              duration: 0.2, 
+              ease: "power2.in" 
+            });
+          }
+        }
+      );
+      
+      currentSlide = i;
+      updateCarouselState();
+      animateCarousel();
     });
+    
+    indicatorDots.appendChild(dot);
   }
+  
+  // Don't animate here - we'll animate when scrolled into view
+}
+
+/**
+ * Update active indicator
+ */
+function updateActiveIndicator() {
+  const dots = document.querySelectorAll(".indicator-dot");
+  
+  dots.forEach((dot, index) => {
+    if (index === currentSlide) {
+      // Animate active dot
+      if (!dot.classList.contains("active")) {
+        dot.classList.add("active");
+        
+        // Scale up animation
+        gsap.fromTo(dot, 
+          { scale: 1 },
+          { 
+            scale: 1.2, 
+            duration: 0.2, 
+            ease: "power2.out",
+            onComplete: () => {
+              gsap.to(dot, { 
+                scale: 1, 
+                duration: 0.2, 
+                ease: "power2.in" 
+              });
+            }
+          }
+        );
+      }
+    } else {
+      // If removing active class, add a quick shrink animation
+      if (dot.classList.contains("active")) {
+        // Quick shrink before removing class
+        gsap.to(dot, {
+          scale: 0.9,
+          duration: 0.2,
+          ease: "power2.in",
+          onComplete: () => {
+            dot.classList.remove("active");
+            gsap.to(dot, { scale: 1, duration: 0.2 });
+          }
+        });
+      } else {
+        dot.classList.remove("active");
+      }
+    }
+  });
+}
   
   /**
    * Toggle member info panel
@@ -195,41 +317,67 @@ function updateMemberVisibility() {
   /**
    * Open member info with animation
    */
-  function openInfoWithAnimation(member) {
-    const memberIcon = member.querySelector(".member-icon");
-    const memberInfo = member.querySelector(".member-info");
-    
-    // Timeline for smooth animation
-    const tl = gsap.timeline({
-      onStart: () => {
-        // Set active class at start of animation
-        member.classList.add("active");
-      }
-    });
-    
-    // Animate icon scaling down and fading out
-    tl.to(memberIcon, {
-      scale: 0,
+  /**
+ * Open member info with animation
+ */
+function openInfoWithAnimation(member) {
+  const memberIcon = member.querySelector(".member-icon");
+  const memberInfo = member.querySelector(".member-info");
+  
+  // Get inner text elements for animation
+  const memberName = memberInfo.querySelector(".member-name");
+  const memberRole = memberInfo.querySelector(".member-role");
+  const memberBio = memberInfo.querySelector(".member-bio");
+  const memberSocials = memberInfo.querySelector(".member-socials");
+  
+  // Set initial state for inner elements
+  gsap.set([memberName, memberRole, memberBio, memberSocials], { 
+    opacity: 0, 
+    y: 15 
+  });
+  
+  gsap.set(member, { zIndex: 30 });
+  
+  // Timeline for smooth animation
+  const tl = gsap.timeline({
+    onStart: () => {
+      // Set active class at start of animation
+      member.classList.add("active");
+    }
+  });
+  
+  // Animate icon scaling down and fading out
+  tl.to(memberIcon, {
+    scale: 0,
+    opacity: 0,
+    duration: 0.3,
+    ease: "power2.in"
+  });
+  
+  // Animate info panel appearing
+  tl.fromTo(memberInfo, 
+    {
       opacity: 0,
-      duration: 0.3,
-      ease: "power2.in"
-    });
-    
-    // Animate info panel appearing
-    tl.fromTo(memberInfo, 
-      {
-        opacity: 0,
-        scale: 0.8
-      },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.4,
-        ease: "back.out(1.7)"
-      }, 
-      "-=0.1" // Slight overlap for smoother transition
-    );
-  }
+      scale: 0.8
+    },
+    {
+      opacity: 1,
+      scale: 1,
+      duration: 0.4,
+      ease: "back.out(1.7)"
+    }, 
+    "-=0.1" // Slight overlap for smoother transition
+  );
+  
+  // Staggered animation for the inner text elements
+  tl.to([memberName, memberRole, memberBio, memberSocials], {
+    opacity: 1,
+    y: 0,
+    duration: 0.3,
+    stagger: 0.08,
+    ease: "power2.out"
+  }, "-=0.1");
+}
   
   /**
    * Close member info with animation
@@ -243,6 +391,7 @@ function updateMemberVisibility() {
       onComplete: () => {
         // Remove active class at end of animation
         member.classList.remove("active");
+        gsap.set(member, { zIndex: 1 });
       }
     });
     
@@ -332,44 +481,96 @@ function updateMemberVisibility() {
   }
   
   /**
-   * Create indicator dots
-   */
-  function createIndicatorDots() {
-    indicatorDots.innerHTML = "";
-    
-    for (let i = 0; i < totalSlides; i++) {
-      const dot = document.createElement("div");
-      dot.classList.add("indicator-dot");
-      if (i === currentSlide) {
-        dot.classList.add("active");
-      }
-      
-      dot.addEventListener("click", () => {
-        if (isAnimating || i === currentSlide) return;
-        
-        currentSlide = i;
-        updateCarouselState();
-        animateCarousel();
-      });
-      
-      indicatorDots.appendChild(dot);
-    }
-  }
+ * Create indicator dots
+ */
+function createIndicatorDots() {
+  indicatorDots.innerHTML = "";
   
-  /**
-   * Update active indicator
-   */
-  function updateActiveIndicator() {
-    const dots = document.querySelectorAll(".indicator-dot");
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement("div");
+    dot.classList.add("indicator-dot");
     
-    dots.forEach((dot, index) => {
-      if (index === currentSlide) {
+    // Set initial state for animation
+    gsap.set(dot, {
+      opacity: 0,
+      scale: 0.5
+    });
+    
+    if (i === currentSlide) {
+      dot.classList.add("active");
+    }
+    
+    dot.addEventListener("click", () => {
+      if (isAnimating || i === currentSlide) return;
+      
+      currentSlide = i;
+      updateCarouselState();
+      animateCarousel();
+    });
+    
+    indicatorDots.appendChild(dot);
+    
+    // Animate dot appearing with a stagger effect
+    gsap.to(dot, {
+      opacity: 1,
+      scale: 1,
+      duration: 0.3,
+      delay: 0.05 * i, // Stagger based on index
+      ease: "back.out(1.7)"
+    });
+  }
+}
+
+/**
+ * Update active indicator
+ */
+function updateActiveIndicator() {
+  const dots = document.querySelectorAll(".indicator-dot");
+  
+  dots.forEach((dot, index) => {
+    if (index === currentSlide) {
+      // Animate active dot
+      if (!dot.classList.contains("active")) {
         dot.classList.add("active");
+        
+        // Scale up animation
+        gsap.fromTo(dot, 
+          { scale: 1 },
+          { 
+            scale: 1.2, 
+            duration: 0.2, 
+            ease: "power2.out",
+            onComplete: () => {
+              gsap.to(dot, { 
+                scale: 1, 
+                duration: 0.2, 
+                ease: "power2.in" 
+              });
+            }
+          }
+        );
+
+        // Width animation happens via CSS transition from the .active class
+      }
+    } else {
+      // If removing active class, add a quick shrink animation
+      if (dot.classList.contains("active")) {
+        // Quick shrink before removing class
+        gsap.to(dot, {
+          scale: 0.9,
+          duration: 0.2,
+          ease: "power2.in",
+          onComplete: () => {
+            dot.classList.remove("active");
+            gsap.to(dot, { scale: 1, duration: 0.2 });
+          }
+        });
       } else {
         dot.classList.remove("active");
       }
-    });
-  }
+    }
+  });
+}
   
   /**
    * Get slides per view based on screen width

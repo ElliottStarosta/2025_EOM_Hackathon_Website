@@ -16,15 +16,12 @@ header {
   border-radius: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.25);
   z-index: 10000;
-  /* width: calc(100% - 180px); */
   width: 90%;
   max-width: 1200px;
   margin: 0 auto;
   transition: all 400ms var(--ease-out-quad);
-  height: var(--header-height);
-
+  height: var(--header-height, 80px);
 }
-
 
 
 header ul {
@@ -69,7 +66,7 @@ header ul li a.active {
 /* LOGO IMAGE STYLES */
 #changing-image {
   position: relative;
-  height: 60px; /* Adjust based on your logo size */
+  height: 60px; 
   width: 60px;
   cursor: pointer;
   transition: all 0.3s var(--ease-out-quad);
