@@ -1,0 +1,209 @@
+.schedule-section {
+  padding: 6rem 2rem;
+  font-family: var(--supreme);
+  color: var(--white-color);
+  background-color: var(--primary-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+/* Timeline Navigation */
+.timeline-navigation {
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.day-tabs {
+  display: flex;
+  list-style: none;
+  justify-content: space-between;
+  border-radius: 10px;
+  background-color: var(--primary-color-lighten);
+  padding: 5px;
+  position: relative;
+  z-index: 2;
+}
+
+.day-tab {
+  flex: 1;
+  text-align: center;
+  padding: 1rem;
+  cursor: pointer;
+  font-weight: var(--font-semi-bold);
+  border-radius: 8px;
+  transition: color 0.3s var(--ease-out-quad);
+  position: relative;
+  overflow: hidden;
+}
+
+.day-tab:hover {
+  color: var(--colorTwo);
+}
+
+.day-tab.active {
+  color: var(--colorOne);
+}
+
+.timeline-indicator {
+  position: absolute;
+  height: calc(100% - 10px);
+  width: calc(100% / 6 - 10px);
+  top: 5px;
+  left: 5px;
+  background: linear-gradient(135deg, var(--colorOne), var(--colorTwo));
+  border-radius: 8px;
+  z-index: 1;
+  transition: transform 0.5s var(--ease-out-quad);
+}
+
+/* Schedule Content */
+.day-schedule {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.day-schedule.active {
+  display: block;
+}
+
+.timeline-wrapper {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px; 
+  width: 2px;
+  background: linear-gradient(to bottom, var(--colorOne), var(--colorTwo));
+}
+
+.timeline-event {
+  position: relative;
+  margin-bottom: 2.5rem;
+  padding-left: 1.5rem;
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.timeline-event::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--lighten-blue);
+  border: 3px solid var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(110, 168, 240, 0.3);
+  z-index: 2;
+}
+
+.event-time {
+  font-family: var(--nunito);
+  font-weight: var(--font-bold);
+  color: var(--lighten-blue);
+  margin-bottom: 0.5rem;
+  margin-left: 0.4rem;
+}
+
+.event-card {
+  background: linear-gradient(135deg, var(--dark-blue), var(--primary-color-lighten));
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transform-origin: left center;
+  position: relative;
+  overflow: hidden;
+  border-left: 4px solid var(--colorOne);
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(194, 161, 77, 0.1), rgba(184, 116, 41, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.event-card:hover::before {
+  opacity: 1;
+}
+
+.event-card h3 {
+  font-family: var(--pilcrow);
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--white-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .day-tabs {
+    flex-wrap: wrap;
+  }
+  
+  .day-tab {
+    flex: 0 0 33.33%;
+    padding: 0.8rem 0.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .timeline-indicator {
+    width: calc(100% / 3 - 10px);
+  }
+  
+  .timeline-event {
+    padding-left: 1rem;
+  }
+  
+  .event-card {
+    padding: 1rem;
+  }
+  
+  .event-card h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 2.5rem;
+  }
+  
+  .day-tab {
+    flex: 0 0 50%;
+    font-size: 0.8rem;
+  }
+  
+  .timeline-indicator {
+    width: calc(50% - 10px);
+  }
+  
+  .timeline-wrapper {
+    padding-left: 1rem;
+  }
+  
+  .event-time {
+    font-size: 0.9rem;
+  }
+  
+  .event-card h3 {
+    font-size: 1.1rem;
+  }
+}

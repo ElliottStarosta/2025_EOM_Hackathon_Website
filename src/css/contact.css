@@ -1,0 +1,238 @@
+/* Contact Section Styles */
+.contact-section {
+  position: relative;
+  padding: 2rem 2rem 2rem;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  overflow: hidden;
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  
+}
+
+.section-header h2 {
+  font-family: var(--pilcrow);
+  font-size: 2.5rem;
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+}
+.contact-title {
+  opacity: 0;
+}
+
+
+.contact-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-card {
+  background-color: var(--primary-color);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s var(--ease-out-quad);
+  opacity: 0; /* For GSAP animation */
+  transform: translateY(30px); /* For GSAP animation */
+}
+
+.contact-card:hover {
+  transform: translateY(-10px);
+}
+
+.icon-wrapper {
+  background: linear-gradient(135deg, var(--colorOne), var(--colorTwo));
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.icon-wrapper:before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: inherit;
+  filter: blur(10px);
+  opacity: 0.7;
+  z-index: -1;
+}
+
+.icon-wrapper i {
+  color: var(--white-color);
+  font-size: 1.5rem;
+}
+
+.contact-card h3 {
+  font-family: var(--pilcrow);
+  margin-bottom: 0.5rem;
+  color: var(--accent-color);
+}
+
+.contact-card p {
+  color: var(--gray-100);
+  font-family: var(--supreme);
+}
+
+.contact-form-container {
+  flex: 1.5;
+  min-width: 320px;
+  background-color: var(--primary-color);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  opacity: 0; /* For GSAP animation */
+  transform: translateX(30px); /* For GSAP animation */
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-family: var(--nunito);
+  font-weight: var(--font-semi-bold);
+  color: var(--accent-color);
+  font-size: 1rem;
+}
+
+.form-group input,
+.form-group textarea {
+  background-color: var(--primary-color-light);
+  border: 2px solid var(--primary-color-lighten);
+  border-radius: 8px;
+  padding: 0.8rem;
+  color: var(--white-color);
+  font-family: var(--pilcrow);
+  resize: none;
+  transition: border-color 0.3s ease;
+  font-size: 1rem;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--gray-100);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--lighten-blue);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--colorOne), var(--colorTwo));
+  color: var(--white-color);
+  border: none;
+  padding: 1rem;
+  border-radius: 8px;
+  font-family: var(--pilcrow);
+  font-weight: var(--font-semi-bold);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.submit-btn i {
+  font-size: 1.2rem;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.submit-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.submit-btn:hover::after {
+  transform: translateX(0);
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .contact-content {
+    flex-direction: column;
+  }
+  
+  .contact-form-container,
+  .contact-info {
+    width: 100%;
+  }
+  
+  .hexagon-grid {
+    gap: 20px;
+  }
+  
+  .hexagon {
+    width: 40px;
+    height: 23.09px;
+    margin: 11.55px 0;
+  }
+  
+  .hexagon:before,
+  .hexagon:after {
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+  }
+  
+  .hexagon:before {
+    border-bottom: 11.55px solid var(--colorOne);
+  }
+  
+  .hexagon:after {
+    border-top: 11.55px solid var(--colorTwo);
+  }
+}

@@ -1,109 +1,155 @@
-.faq {
+.faq-section {
   padding: 4rem 2rem;
-  background: var(--light-blue);
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  font-family: var(--nunito);
+  margin-top: -2rem;
 }
 
-.faq-container {
-  max-width: 800px;
+.container {
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-.faq-title {
-  color: var(--accent-color);
-  font-family: var(--pilcrow);
-  font-size: 2.5rem;
-  text-align: center;
-  letter-spacing: 2px;
-  margin-bottom: 2rem;
-  font-weight: 700;
+.section-title.faq-title {
+  opacity: 0;
+  transform: translateY(-30px);
+  color: var(--primary-color);
+  margin-bottom: 3rem;
+}
+
+
+
+.faq-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .faq-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.faq-category {
+  background-color: var(--white-color);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  opacity: 0; /* For animation */
+  transform: translateY(20px); /* For animation */
+}
+
+.category-title {
+  font-family: var(--archivo);
+  font-size: 1.25rem;
+  font-weight: var(--font-semi-bold);
+  color: var(--colorOne);
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.category-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background-color: var(--colorOne);
+  border-radius: 2px;
 }
 
 .faq-item {
-  background: rgba(30, 42, 56, 0.9);
-  border: 1px solid var(--light-blue);
-  border-radius: 8px;
+  border-bottom: 1px solid rgba(75, 91, 106, 0.1);
   margin-bottom: 1rem;
-  overflow: hidden;
-  transition: all 0.3s var(--ease-out-quad);
-}
-
-.faq-item:hover {
-  box-shadow: 0px 0 20px rgba(110, 168, 240, 0.6);
 }
 
 .faq-question {
-  padding: 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  transition: background 0.3s var(--ease-out-quad);
+  padding: 1rem 0;
+  transition: all 0.3s var(--ease-out-quad);
 }
 
-.faq-question span {
-  color: var(--accent-color);
-  font-family: var(--archivo);
-  font-size: 1.1rem;
+.faq-question h4 {
   font-weight: var(--font-semi-bold);
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--dark-blue);
 }
 
-.faq-icon {
-  width: 24px;
-  height: 24px;
-  fill: var(--light-blue);
+.toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  background-color: var(--lighten-blue);
+  color: var(--white-color);
+  border-radius: 50%;
+  transition: all 0.3s var(--ease-out-quad);
+}
+
+.toggle-icon i {
+  font-size: 1.2rem;
   transition: transform 0.3s var(--ease-out-quad);
+}
+
+.faq-item.active .toggle-icon {
+  background-color: var(--colorTwo);
 }
 
 .faq-answer {
   max-height: 0;
-  opacity: 0;
-  padding: 0 1.5rem;
   overflow: hidden;
-  transition: 
-    max-height 0.3s var(--ease-out-quad),
-    opacity 0.3s var(--ease-out-quad),
-    padding 0.3s var(--ease-out-quad);
-}
-
-
-
-.faq-answer p {
-  color: var(--accent-color);
-  font-family: var(--archivo);
-  font-weight: 500;
-  line-height: 1.6;
-  padding-bottom: 1rem; 
-  margin: 0; 
-}
-/* Active states */
-.faq-item.active {
-  box-shadow: 0 0 15px rgba(110, 168, 240, 0.2);
-}
-
-.faq-item.active .faq-question {
-  background: rgba(110, 168, 240, 0.1);
-}
-
-.faq-item.active .faq-icon {
-  transform: rotate(180deg);
+  transition: max-height 0.5s var(--ease-out-quad);
+  padding: 0 1rem;
 }
 
 .faq-item.active .faq-answer {
-  max-height: 500px;
-  opacity: 1;
-  padding: 1rem 1.5rem; 
+  max-height: 1000px;
+  padding-bottom: 1.5rem;
 }
 
-@media (max-width: 768px) {
-  .faq {
-    padding: 2rem 1rem;
-  }
-  
-  .faq-question {
-    padding: 1rem;
-  }
-  
-  .faq-question span {
-    font-size: 1rem;
-  }
+.faq-answer p {
+  margin-top: 0;
+  color: var(--secondary-color);
+  line-height: 1.6;
+}
+
+.faq-answer ul {
+  padding-left: 1rem;
+  margin-top: 0.5rem;
+}
+
+.faq-answer li {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.faq-answer li i {
+  color: var(--colorOne);
+  font-size: 1.2rem;
+}
+
+/* Additional styling for Remix Icons */
+.ri-checkbox-circle-line {
+  color: var(--lighten-blue);
+}
+
+.ri-medal-line,
+.ri-code-box-line,
+.ri-lightbulb-line,
+.ri-presentation-line,
+.ri-trophy-line,
+.ri-medal-2-line,
+.ri-award-line {
+  color: var(--colorOne);
 }

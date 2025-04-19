@@ -30,7 +30,7 @@ function setupBlinking() {
   
   // Random blinking - occasionally add a double blink
   setInterval(() => {
-    if (Math.random() > 0.7) {
+    if (Math.random() > 0.9) {
       const quickBlinkTl = gsap.timeline();
       
       // First blink
@@ -116,7 +116,7 @@ gsap.to(".glow", {
 
 // Add a subtle floating animation to the TV button
 gsap.to(".tv-container", {
-  y: -8,
+  y: -20,
   duration: 2.5,
   repeat: -1,
   yoyo: true,

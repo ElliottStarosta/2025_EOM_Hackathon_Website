@@ -81,21 +81,44 @@ header ul li a.active {
   transform: scale(1.1);
 }
 
-
-/* MOBILE ADJUSTMENTS */
-@media (max-width: 850px) {
-  #changing-image {
-    height: 35px;
-    width: 35px;
-  }
+#contact-btn {
+  position: relative;
+  background: linear-gradient(135deg, 
+    var(--light-blue), 
+    var(--accent-color));
+  color: white !important;
+  padding: 8px 20px !important;
+  border-radius: 2rem !important;
+  overflow: hidden;
+  z-index: 1;
+  transition: all 0.5s var(--ease-out-quad);
+  text-transform: uppercase;
+  font-weight: 700 !important;
+  letter-spacing: 1px;
 }
 
-@media (max-width: 480px) {
-  #changing-image {
-    height: 30px;
-    width: 30px;
-  }
+#contact-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    var(--accent-color), 
+    var(--light-blue));
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 1s var(--ease-out-quad);
 }
+
+#contact-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0px 20px rgba(136, 163, 236, 0.6);
+}
+
+
+
 
 
 .scroll-to-top {
@@ -190,7 +213,37 @@ header ul li a.active {
   opacity: 0;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
+  header {
+    padding: 10px 30px;
+  }
+  header ul {
+    font-size: 1rem;
+  }
+
+  #changing-image {
+    height: 45px;
+    width: 45px;
+  }
+  
+}
+
+@media (max-width: 950px) {
+  header {
+    padding: 10px 30px;
+  }
+  header ul {
+    font-size: 0.95rem;
+  }
+
+  #changing-image {
+    height: 40px;
+    width: 40px;
+  }
+  
+}
+
+@media (max-width: 900px) {
   header {
     padding: 10px 30px;
   }
@@ -200,7 +253,14 @@ header ul li a.active {
   header ul li {
     margin: 0 10px;
   }
+
+  #changing-image {
+    height: 35px;
+    width: 35px;
+  }
 }
+
+
 
 @media (max-width: 480px) {
   header {
@@ -212,15 +272,13 @@ header ul li a.active {
   header ul li {
     margin: 0 8px;
   }
+  #changing-image {
+    height: 30px;
+    width: 30px;
+  }
 }
 
-@media (max-width: 768px) {
-  .scroll-to-top {
-    right: 15px;
-  }
-  .scroll-to-top.visible {
-    bottom: 15px;
-  }
+@media (max-width: 800px) {
 
 
   header {

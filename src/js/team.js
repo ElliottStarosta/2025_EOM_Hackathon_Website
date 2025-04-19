@@ -140,6 +140,19 @@ function initScrollAnimations() {
         duration: 0.6,
         ease: "power2.out"
       });
+
+      gsap.from('.title-underline', {
+        scrollTrigger: {
+          trigger: '.about-header',
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        },
+        width: 0,
+        opacity: 0,
+        duration: 1,
+        delay: 0.3,
+        ease: 'power2.out'
+      });
       
       gsap.to(sectionSubtitle, {
         opacity: 1,

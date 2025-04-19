@@ -1,0 +1,384 @@
+/* Prizes Section Styles */
+.prizes-section {
+  width: 100%;
+  padding: 6rem 2rem;
+  background-color: var(--primary-color);
+  font-family: var(--supreme);
+  color: var(--white-color);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  min-height: 100vh;
+  margin-top: -2rem; /* Creates overlap with previous section */
+}
+
+/* Transition from About section */
+.section-transition {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.no-js .prizes-content {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.floating-medals {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+}
+
+.medal {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0;
+  z-index: 3;
+}
+
+.medal-gold {
+  color: #ffd700;
+  top: 20px;
+  left: 20%;
+}
+
+.medal-silver {
+  color: #c0c0c0;
+  top: 40px;
+  left: 50%;
+}
+
+.medal-bronze {
+  color: #cd7f32;
+  top: 15px;
+  left: 80%;
+}
+
+/* Main container */
+.prizes-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  position: relative;
+  z-index: 3;
+}
+
+.prizes-content-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+
+/* Trophy styles */
+.prizes-trophy {
+  flex: 0 0 auto;
+  width: 30%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.trophy-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(194, 161, 77, 0.3) 0%, rgba(194, 161, 77, 0) 70%);
+  z-index: -1;
+  opacity: 0;
+}
+
+.trophy-img {
+  height: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateY(50px);
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  z-index: 2;
+}
+
+.trophy-sparkles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.sparkle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #ffd700;
+  opacity: 0;
+  border-radius: 50%;
+}
+
+.s1 { top: 20%; left: 20%; }
+.s2 { top: 30%; right: 20%; }
+.s3 { bottom: 30%; left: 30%; }
+.s4 { bottom: 20%; right: 30%; }
+
+/* Content styles */
+.prizes-content {
+  flex: 1;
+  opacity: 0; 
+  transform: translateY(30px); 
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.prizes-title {
+  font-family: var(--pilcrow);
+  font-size: 3rem;
+  font-weight: var(--font-bold);
+  margin-bottom: 1rem;
+  color: var(--white-color);
+  position: relative;
+}
+
+.prizes-title span {
+  color: var(--lighten-blue);
+}
+
+.title-accent {
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--colorOne), transparent);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.title-accent::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background-color: var(--colorOne);
+  border-radius: 50%;
+}
+
+.prizes-description {
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  color: var(--accent-color);
+  max-width: 90%;
+}
+
+/* Prize items */
+.prizes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.prize-item {
+  opacity: 0;
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(110, 168, 240, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.prize-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, rgba(110, 168, 240, 0.1), transparent);
+  transition: all 0.4s ease;
+  z-index: 0;
+}
+
+.prize-item:hover::before {
+  width: 100%;
+}
+
+.prize-badge {
+  flex: 0 0 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 1;
+}
+
+.prize-first .prize-badge {
+  color: #ffd700;
+}
+
+.prize-second .prize-badge {
+  color: #c0c0c0;
+}
+
+.prize-third .prize-badge {
+  color: #cd7f32;
+}
+
+.special-awards .prize-badge {
+  color: var(--colorOne);
+}
+
+.prize-details {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.prize-item h3 {
+  font-family: var(--pilcrow);
+  font-weight: var(--font-semi-bold);
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
+  color: var(--lighten-blue);
+}
+
+.prize-item p {
+  font-family: var(--archivo);
+  font-size: 1rem;
+  color: var(--accent-color);
+}
+
+/* Special awards list */
+.special-awards-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.special-awards-list li {
+  margin-bottom: 0.8rem;
+  position: relative;
+  padding-left: 0;
+  color: var(--accent-color);
+}
+
+.special-awards-list li span {
+  color: var(--colorOne);
+  font-weight: var(--font-semi-bold);
+}
+
+/* Prizes note */
+.prizes-note {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1rem;
+  border-radius: 6px;
+  background: rgba(110, 168, 240, 0.05);
+  border-left: 3px solid var(--lighten-blue);
+}
+
+.prizes-note i {
+  font-size: 1.5rem;
+  color: var(--lighten-blue);
+}
+
+.prizes-note p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--accent-color);
+}
+
+/* Bottom accent */
+.prizes-accent {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 50px;
+}
+
+.accent-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background-color: var(--colorOne);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--colorOne);
+  opacity: 0;
+}
+
+.star1 { bottom: 20px; left: 15%; }
+.star2 { bottom: 30px; left: 50%; }
+.star3 { bottom: 15px; left: 85%; }
+
+/* Responsive styles */
+@media (max-width: 992px) {
+  .prizes-container {
+    flex-direction: column;
+    gap: 3rem;
+    text-align: center;
+  }
+  
+  .prizes-trophy {
+    width: 100%;
+  }
+  
+  .trophy-img {
+    max-height: 300px;
+  }
+  
+  .title-accent {
+    margin: 0 auto 1.5rem;
+  }
+  
+  .prizes-description {
+    max-width: 100%;
+    text-align: center;
+  }
+  
+  .prize-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+  
+  .prize-badge {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .prizes-section {
+    padding: 5rem 1rem 3rem;
+  }
+  
+  .prizes-title {
+    font-size: 2.2rem;
+  }
+  
+  .trophy-img {
+    max-height: 220px;
+  }
+  
+  .special-awards-list li {
+    text-align: left;
+  }
+}
