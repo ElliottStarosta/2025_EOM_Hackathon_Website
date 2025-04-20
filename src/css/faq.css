@@ -155,7 +155,7 @@
   color: var(--colorOne);
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
   .faq-section {
     padding: 2rem 0;
   }
@@ -184,5 +184,42 @@
   
   .faq-question h4 {
     font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .faq-section {
+    padding: 3rem 0;
+  }
+  
+  .container {
+    width: 90%;
+    max-width: 90%;
+    margin: 0 auto;
+    padding: 0;
+  }
+  
+  /* Fix the grid layout for small screens */
+  .faq-container {
+    display: block; /* Change from grid to block */
+  }
+  
+  .faq-category {
+    padding: 1rem;
+    margin: 0 auto 2rem auto; /* Add bottom margin and center */
+    width: 100%; /* Use full width of container */
+  }
+  
+  .toggle-icon {
+    min-width: 20px;
+    height: 20px;
+  }
+  
+  .toggle-icon i {
+    font-size: 0.95rem;
+  }
+  
+  .faq-question h4 {
+    font-size: 0.90rem;
   }
 }

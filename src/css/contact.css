@@ -11,6 +11,7 @@
 .container {
   max-width: 1200px;
   margin: 0 auto;
+  padding: 0 1rem;
 }
 
 .section-header {
@@ -35,8 +36,9 @@
   flex-wrap: wrap;
   gap: 2rem;
   justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
 }
-
 .contact-info {
   flex: 1;
   min-width: 280px;
@@ -205,34 +207,80 @@
 @media (max-width: 768px) {
   .contact-content {
     flex-direction: column;
+    align-items: center;
+    padding: 0; 
+    width: 100%;
   }
   
   .contact-form-container,
   .contact-info {
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box; 
+    margin: 0; 
   }
   
-  .hexagon-grid {
-    gap: 20px;
+  .contact-info {
+    align-items: stretch; 
+  }
+
+  .contact-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0; 
+  }
+}
+
+
+/* Keep existing styles and add these additional styles for smaller screens */
+@media (max-width: 500px) {
+  .contact-section {
+    padding: 2rem 0.75rem; /* Reduce section padding */
   }
   
-  .hexagon {
-    width: 40px;
-    height: 23.09px;
-    margin: 11.55px 0;
+  .container {
+    padding: 0 0.5rem; /* Reduce container padding */
   }
   
-  .hexagon:before,
-  .hexagon:after {
-    border-left: 20px solid transparent;
-    border-right: 20px solid transparent;
+  .contact-form-container,
+  .contact-card {
+    padding: 1rem; /* Reduce padding in cards and form */
   }
   
-  .hexagon:before {
-    border-bottom: 11.55px solid var(--colorOne);
+  .section-header h2 {
+    font-size: 2rem; /* Smaller heading */
+  }
+}
+
+@media (max-width: 460px) {
+  .contact-form-container,
+  .contact-info {
+    min-width: auto; 
+    width: 100%;
+    max-width: 400px; 
   }
   
-  .hexagon:after {
-    border-top: 11.55px solid var(--colorTwo);
+  .contact-form-container {
+    padding: 1rem 0.75rem; 
+  }
+  
+  .contact-card {
+    padding: 1rem 0.75rem;
+  }
+  
+  .form-group input,
+  .form-group textarea {
+    padding: 0.6rem;
+    font-size: 0.9rem; 
+  }
+  
+  .icon-wrapper {
+    width: 40px; 
+    height: 40px;
+  }
+  
+  .submit-btn {
+    padding: 0.8rem;
+    font-size: 0.9rem;
   }
 }

@@ -306,6 +306,28 @@
     width: 36px;
     height: 36px;
   }
+
+  .prev-btn {
+    left: -10px; 
+  }
+  
+  .next-btn {
+    right: -10px; 
+  }
+
+}
+
+
+@media screen and (max-width: 400px) {
+
+  .prev-btn {
+    left: -30px; 
+  }
+  
+  .next-btn {
+    right: -30px; 
+  }
+
 }
 
 /* Animation Classes */
