@@ -1,3 +1,6 @@
+import gsap from 'gsap';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+
 // Create a namespaced schedule module to avoid conflicts with team animations
 const HackathonSchedule = (function() {
   // Local GSAP references to avoid global conflicts
