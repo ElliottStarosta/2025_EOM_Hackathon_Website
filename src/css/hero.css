@@ -1,7 +1,7 @@
 .hero {
   margin-top: calc(10vh + var(--header-height));
   padding: 4rem 2rem;
-  min-height: calc(75vh - var(--header-height));
+  min-height: calc(85vh - var(--header-height));
   display: flex;
   align-items: center;
   justify-content: center;

@@ -81,10 +81,13 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 function scrollTo(id) {
+  // First, check if we're on mobile
+  const isMobile = window.innerWidth <= 768;
+  
   if (id === "top") {
     gsap.to(window, {
-      duration: 1.2,
-      ease: "power3.inOut",
+      duration: isMobile ? 0.8 : 1.2, // Faster on mobile
+      ease: "power2.out", // More direct easing for mobile
       scrollTo: {
         y: 0,
         autoKill: true
@@ -93,13 +96,28 @@ function scrollTo(id) {
   } else {
     const element = document.getElementById(id);
     if (element) {
+      // Calculate a responsive offset based on screen height
+      const viewportHeight = window.innerHeight;
+      const offsetY = isMobile ? 80 : 150; // Smaller offset for mobile
+      
       gsap.to(window, {
-        duration: 1.6,
-        ease: "power3.inOut",
+        duration: isMobile ? 1 : 1.6, // Faster on mobile
+        ease: "power2.out", // More direct easing for mobile
         scrollTo: {
           y: element,
-          offsetY: 150,
+          offsetY: offsetY,
           autoKill: true
+        },
+        onComplete: function() {
+          // Force a small delay and second scroll on mobile to fix sticky issues
+          if (isMobile) {
+            setTimeout(() => {
+              window.scrollTo({
+                top: element.getBoundingClientRect().top + window.pageYOffset - offsetY,
+                behavior: 'auto'
+              });
+            }, 100);
+          }
         }
       });
     } else {

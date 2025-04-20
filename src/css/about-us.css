@@ -367,6 +367,10 @@
   .section-connector {
     height: 100px;
   }
+
+  .about-visual {
+    display: none;
+  }
 }
 
 @media (max-width: 768px) {
