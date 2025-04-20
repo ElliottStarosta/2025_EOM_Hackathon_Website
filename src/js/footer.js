@@ -1,3 +1,6 @@
+import gsap from 'gsap';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize GSAP ScrollTrigger
   gsap.registerPlugin(ScrollTrigger);
