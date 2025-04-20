@@ -1,3 +1,6 @@
+import gsap from 'gsap';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+
 document.addEventListener('DOMContentLoaded', function() {
   // Check if GSAP is loaded
   if (typeof gsap === 'undefined') {
