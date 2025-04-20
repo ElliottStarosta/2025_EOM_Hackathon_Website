@@ -81,45 +81,53 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 function scrollTo(id) {
-  // First, check if we're on mobile
-  const isMobile = window.innerWidth <= 768;
+  // First determine if it's a mobile device
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
   
   if (id === "top") {
-    gsap.to(window, {
-      duration: isMobile ? 0.8 : 1.2, // Faster on mobile
-      ease: "power2.out", // More direct easing for mobile
-      scrollTo: {
-        y: 0,
-        autoKill: true
-      }
-    });
+    // For scrolling to top
+    if (isMobile) {
+      // Use native scroll on mobile for better reliability
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    } else {
+      gsap.to(window, {
+        duration: 1.2,
+        ease: "power3.inOut",
+        scrollTo: {
+          y: 0,
+          autoKill: true
+        }
+      });
+    }
   } else {
     const element = document.getElementById(id);
     if (element) {
-      // Calculate a responsive offset based on screen height
-      const viewportHeight = window.innerHeight;
-      const offsetY = isMobile ? 80 : 150; // Smaller offset for mobile
+      // Calculate appropriate offset based on screen size
+      const headerHeight = document.querySelector('header')?.offsetHeight || 0;
+      const offset = isMobile ? headerHeight + 20 : 150;
       
-      gsap.to(window, {
-        duration: isMobile ? 1 : 1.6, // Faster on mobile
-        ease: "power2.out", // More direct easing for mobile
-        scrollTo: {
-          y: element,
-          offsetY: offsetY,
-          autoKill: true
-        },
-        onComplete: function() {
-          // Force a small delay and second scroll on mobile to fix sticky issues
-          if (isMobile) {
-            setTimeout(() => {
-              window.scrollTo({
-                top: element.getBoundingClientRect().top + window.pageYOffset - offsetY,
-                behavior: 'auto'
-              });
-            }, 100);
+      if (isMobile) {
+        // Use native scroll on mobile
+        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({
+          top: elementPosition - offset,
+          behavior: 'smooth'
+        });
+      } else {
+        // Use GSAP on desktop
+        gsap.to(window, {
+          duration: 1.6,
+          ease: "power3.inOut",
+          scrollTo: {
+            y: element,
+            offsetY: offset,
+            autoKill: true
           }
-        }
-      });
+        });
+      }
     } else {
       console.warn(`Element with id "${id}" not found`);
     }
