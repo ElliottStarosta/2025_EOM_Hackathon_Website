@@ -1,3 +1,6 @@
+import gsap from 'gsap';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+
 // Initialize GSAP animations when the document is loaded
 document.addEventListener('DOMContentLoaded', function() {
   // Check if GSAP is loaded
