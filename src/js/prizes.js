@@ -1,3 +1,6 @@
+import gsap from 'gsap';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+
 // Initialize GSAP animations for prizes section
 document.addEventListener('DOMContentLoaded', function() {
   // Register ScrollTrigger plugin
