@@ -1,3 +1,6 @@
+import gsap from 'gsap';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+
 document.querySelectorAll('header ul li').forEach(menuItem => {
   let currentX = 0;
   let currentY = 0;
