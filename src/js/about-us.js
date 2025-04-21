@@ -33,6 +33,44 @@ document.addEventListener('DOMContentLoaded', function() {
   const techIcons = document.querySelector('.tech-icons');
   const iconContainer = document.querySelector('.icon-container');
   
+  // IMPORTANT: Clear all code lines immediately on page load
+  // This ensures they're empty before animation begins
+  const codeLines = document.querySelectorAll('.code-line');
+  codeLines.forEach(line => {
+    // Store original content as a data attribute
+    line.setAttribute('data-original-content', line.innerHTML);
+    // Clear the content
+    line.innerHTML = '';
+  });
+  
+  // Create a single cursor element that we'll reuse
+  const cursor = document.createElement('span');
+  cursor.className = 'typing-cursor';
+  cursor.innerHTML = '|';
+  document.body.appendChild(cursor);
+  cursor.style.position = 'absolute';
+  cursor.style.display = 'none';
+  
+  // Add CSS for the typing cursor
+  const style = document.createElement('style');
+  style.textContent = `
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      background-color: #ffffff;
+      animation: blink 1s infinite;
+      margin-left: 2px;
+      vertical-align: middle;
+      height: 1.2em;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  `;
+  document.head.appendChild(style);
+  
   // About section title animation
   if (sectionTitle && aboutHeader) {
     gsap.from('.section-title', {
@@ -90,7 +128,11 @@ document.addEventListener('DOMContentLoaded', function() {
       opacity: 1,
       duration: 1,
       delay: 0.2,
-      ease: 'power2.out'
+      ease: 'power2.out',
+      onComplete: () => {
+        // Once the code block animation is complete, start the typing effect
+        startCodeTypingEffect();
+      }
     });
   }
   
@@ -248,8 +290,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   
   function animateCounter(element, value) {
-    let start = 0;
-    const duration = 2000;
+    const duration = 1000;
     const startTime = performance.now();
     
     function updateCounter(currentTime) {
@@ -274,46 +315,95 @@ document.addEventListener('DOMContentLoaded', function() {
     requestAnimationFrame(updateCounter);
   }
   
-  // Add code typing effect
-  const codeLines = document.querySelectorAll('.code-line');
-  if (codeLines.length && codeBlock && typeof ScrollTrigger !== 'undefined') {
-    // Save original text content for each line
-    const originalTexts = Array.from(codeLines).map(line => line.innerHTML);
+  // Improved code typing effect function - MUCH FASTER (3 seconds total)
+  function startCodeTypingEffect() {
+    const codeLines = document.querySelectorAll('.code-line');
+    if (!codeLines.length) return;
     
-    // Clear all lines initially
-    codeLines.forEach(line => {
-      line.innerHTML = '';
+    // Get the stored original HTML content from data attributes
+    const lines = Array.from(codeLines).map(line => {
+      return {
+        element: line,
+        html: line.getAttribute('data-original-content') || '',
+        completed: false
+      };
     });
     
-    ScrollTrigger.create({
-      trigger: '.code-block',
-      start: 'top 70%',
-      once: true,
-      onEnter: () => {
-        codeLines.forEach((line, index) => {
-          setTimeout(() => {
-            typeText(line, originalTexts[index] || '');
-          }, index * 200);
-        });
-      }
-    });
-  }
-  
-  function typeText(element, text) {
-    if (!element) return;
+    // Calculate typing speed based on total characters and desired duration
+    const totalChars = lines.reduce((sum, line) => sum + line.html.length, 0);
+    const totalDuration = 50000; 
+    const baseSpeed = totalDuration / totalChars;
     
-    let i = 0;
-    const speed = 20;
+    // Start typing line by line
+    let currentLineIndex = 0;
+    const startTime = performance.now();
     
-    function type() {
-      if (i < text.length) {
-        element.innerHTML += text.charAt(i);
-        i++;
-        setTimeout(type, speed);
+    function processNextLine() {
+      if (currentLineIndex >= lines.length) {
+        // Hide cursor when all lines are done
+        cursor.style.display = 'none';
+        return;
       }
+      
+      const line = lines[currentLineIndex];
+      
+      // Set up for typing
+      let currentHTML = '';
+      const fullHTML = line.html;
+      let charIndex = 0;
+      
+      // Adjust typing speed for each line based on its length
+      const lineSpeed = baseSpeed * 0.8; // Slightly faster than base speed
+      
+      // Function to type characters in batches for speed
+      function typeCharacters() {
+        // Type multiple characters at once for speed
+        const charsPerBatch = Math.max(1, Math.floor(fullHTML.length / 10));
+        
+        for (let i = 0; i < charsPerBatch; i++) {
+          if (charIndex >= fullHTML.length) break;
+          charIndex++;
+        }
+        
+        currentHTML = fullHTML.substring(0, charIndex);
+        line.element.innerHTML = currentHTML;
+        
+        // Position cursor at the end of the current line
+        positionCursorAtEnd(line.element);
+        
+        if (charIndex >= fullHTML.length) {
+          // This line is complete
+          line.completed = true;
+          currentLineIndex++;
+          
+          // Go to next line with minimal delay
+          setTimeout(processNextLine, 10);
+          return;
+        }
+        
+        // Schedule next batch of characters
+        setTimeout(typeCharacters, lineSpeed);
+      }
+      
+      // Start typing this line
+      typeCharacters();
     }
     
-    type();
+    // Helper function to position cursor at the end of an element
+    function positionCursorAtEnd(element) {
+      if (!element) return;
+      
+      // Get the position of the element
+      const rect = element.getBoundingClientRect();
+      
+      // Put cursor at the end
+      cursor.style.display = 'inline-block';
+      cursor.style.top = `${rect.top}px`;
+      cursor.style.left = `${rect.right}px`;
+    }
+    
+    // Start the typing effect
+    processNextLine();
   }
   
   console.log('About section animations initialized successfully');
