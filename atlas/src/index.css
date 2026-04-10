@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom Fonts ─────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap');
+
+/* ── CSS Variables ────────────────────────────────────── */
+:root {
+  --sky-blue:   #e0f7ff;
+  --aqua-light: #7dd3fc;
+  --aqua-mid:   #38bdf8;
+  --teal:       #0ea5e9;
+  --deep-teal:  #0369a1;
+  --navy:       #0c4a6e;
+  --navy-dark:  #071e33;
+  --sand:       #fef9c3;
+  --gold:       #fbbf24;
+  --coral:      #f97316;
+  --seafoam:    #a7f3d0;
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Rubik', sans-serif;
+  background: var(--navy-dark);
+  color: #e0f7ff;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy-dark); }
+::-webkit-scrollbar-thumb { background: var(--deep-teal); border-radius: 3px; }
+
+/* ── Typography ───────────────────────────────────────── */
+.font-nature  { font-family: 'Touch of Nature', cursive; }
+.font-ocean   { font-family: 'Super Ocean', cursive; }
+
+/* ── Wave SVG Divider ─────────────────────────────────── */
+.wave-divider svg {
+  display: block;
+  width: 100%;
+}
+
+/* ── Underwater light rays ────────────────────────────── */
+@keyframes rayShimmer {
+  0%,100% { opacity: 0.08; }
+  50%     { opacity: 0.18; }
+}
+.light-ray {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 60%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.25), transparent);
+  transform-origin: top center;
+  animation: rayShimmer 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Jelly float ─────────────────────────────────────── */
+@keyframes jellyFloat {
+  0%   { transform: translateY(0px)  rotate(0deg); }
+  30%  { transform: translateY(-18px) rotate(-2deg); }
+  60%  { transform: translateY(-8px)  rotate(1.5deg); }
+  100% { transform: translateY(0px)  rotate(0deg); }
+}
+.jelly-float { animation: jellyFloat 7s ease-in-out infinite; }
+
+@keyframes jellyFloat2 {
+  0%   { transform: translateY(0px)  rotate(1deg); }
+  40%  { transform: translateY(-24px) rotate(-1deg); }
+  70%  { transform: translateY(-10px) rotate(2deg); }
+  100% { transform: translateY(0px)  rotate(1deg); }
+}
+.jelly-float2 { animation: jellyFloat2 9s ease-in-out infinite; }
+
+@keyframes jellyFloat3 {
+  0%   { transform: translateY(0px)  rotate(-1deg); }
+  35%  { transform: translateY(-14px) rotate(2deg); }
+  65%  { transform: translateY(-6px)  rotate(-1.5deg); }
+  100% { transform: translateY(0px)  rotate(-1deg); }
+}
+.jelly-float3 { animation: jellyFloat3 5.5s ease-in-out infinite; }
+
+/* ── Seaweed sway ────────────────────────────────────── */
+@keyframes seaweedSway {
+  0%,100% { transform: rotate(-5deg) skewX(-1deg); }
+  50%     { transform: rotate(5deg)  skewX(1deg); }
+}
+.seaweed-sway {
+  transform-origin: bottom center;
+  animation: seaweedSway 5s ease-in-out infinite;
+}
+.seaweed-sway-reverse {
+  transform-origin: bottom center;
+  animation: seaweedSway 6s ease-in-out infinite reverse;
+}
+
+/* ── Fish drift ─────────────────────────────────────── */
+@keyframes fishDrift {
+  0%   { transform: translateX(-200px) translateY(0); opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { transform: translateX(calc(100vw + 300px)) translateY(-30px); opacity: 0; }
+}
+.fish-drift {
+  animation: fishDrift 22s linear infinite;
+}
+
+/* ── Bubble float ────────────────────────────────────── */
+@keyframes bubbleFloat {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+  25%  { transform: translateY(-25vh) translateX(8px) scale(1.05); }
+  50%  { transform: translateY(-50vh) translateX(-5px) scale(1.08); }
+  75%  { transform: translateY(-75vh) translateX(10px) scale(1.1); }
+  100% { transform: translateY(-110vh) translateX(0) scale(1.15); opacity: 0; }
+}
+.bubble-float { animation: bubbleFloat var(--dur, 12s) ease-in var(--delay, 0s) infinite; }
+
+/* ── Parallax layers ─────────────────────────────────── */
+.parallax-wrap { position: relative; overflow: hidden; }
+
+/* ── Section transition wave ─────────────────────────── */
+.section-wave {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  z-index: 2;
+}
+.section-wave svg { display: block; }
+.section-wave-top {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  z-index: 2;
+  transform: rotate(180deg);
+}
+
+/* ── Countdown digits ───────────────────────────────── */
+.countdown-digit {
+  background: rgba(3,105,161,0.35);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56,189,248,0.3);
+  border-radius: 12px;
+}
+
+/* ── Card hover glow ─────────────────────────────────── */
+.card-ocean {
+  background: rgba(7,30,51,0.65);
+  border: 1px solid rgba(56,189,248,0.2);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.card-ocean:hover {
+  border-color: rgba(56,189,248,0.6);
+  box-shadow: 0 0 28px rgba(56,189,248,0.18);
+  transform: translateY(-4px);
+}
+
+/* ── Gradient text ───────────────────────────────────── */
+.text-gradient-ocean {
+  background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 40%, #a7f3d0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-gradient-gold {
+  background: linear-gradient(135deg, #fef9c3 0%, #fbbf24 60%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Button styles ───────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #0369a1);
+  border: 1px solid rgba(56,189,248,0.4);
+  color: white;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 50px;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:hover { box-shadow: 0 0 30px rgba(14,165,233,0.5); transform: translateY(-2px); }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid rgba(56,189,248,0.5);
+  color: #7dd3fc;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 50px;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s;
+}
+.btn-outline:hover {
+  background: rgba(56,189,248,0.1);
+  border-color: #38bdf8;
+  color: #e0f7ff;
+  box-shadow: 0 0 20px rgba(56,189,248,0.2);
+}
+
+/* ── FAQ accordion ───────────────────────────────────── */
+.faq-item {
+  border-bottom: 1px solid rgba(56,189,248,0.15);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+.faq-answer.open {
+  max-height: 400px;
+}
+
+/* ── Schedule timeline ───────────────────────────────── */
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--aqua-mid);
+  box-shadow: 0 0 12px rgba(56,189,248,0.6);
+  flex-shrink: 0;
+}
+.timeline-line {
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(56,189,248,0.6), rgba(56,189,248,0.1));
+  flex: 1;
+  min-height: 40px;
+  margin: 0 auto;
+}
+
+/* ── Navbar glass ────────────────────────────────────── */
+.navbar-glass {
+  background: rgba(7,30,51,0.75);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(56,189,248,0.15);
+}
+
+/* ── Stat box ────────────────────────────────────────── */
+.stat-box {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: rgba(3,105,161,0.2);
+  border: 1px solid rgba(56,189,248,0.2);
+}
+
+/* ── Why join card icon glow ─────────────────────────── */
+.icon-glow {
+  filter: drop-shadow(0 0 10px rgba(56,189,248,0.5));
+  transition: filter 0.3s;
+}
+.card-ocean:hover .icon-glow {
+  filter: drop-shadow(0 0 20px rgba(56,189,248,0.8));
+}
+
+/* ── Responsive helpers ──────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-atlas-logo { max-width: 260px; }
+  .hero-subtitle   { font-size: 1rem; }
+}
