@@ -17,7 +17,7 @@ export default {
         'seafoam':    '#a7f3d0',
       },
       fontFamily: {
-        nature:  ['"Touch of Nature"', 'cursive'],
+        nature:  ['"Dancing Script"', 'cursive'],
         ocean:   ['"Super Ocean"', 'cursive'],
         body:    ['Rubik', 'sans-serif'],
       },

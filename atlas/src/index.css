@@ -4,6 +4,7 @@
 
 /* ── Custom Fonts ─────────────────────────────────────── */
 @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
 
 /* ── CSS Variables ────────────────────────────────────── */
 :root {
@@ -27,6 +28,12 @@ html {
   scroll-behavior: smooth;
 }
 
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin 28s linear infinite; }
 body {
   margin: 0;
   font-family: 'Rubik', sans-serif;
@@ -41,7 +48,8 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--deep-teal); border-radius: 3px; }
 
 /* ── Typography ───────────────────────────────────────── */
-.font-nature  { font-family: 'Touch of Nature', cursive; }
+p,h1, h2, h3, h4, h5, h6 { font-family: 'Dancing Script', cursive; }
+.font-nature  { font-family: 'Dancing Script', cursive; }
 .font-ocean   { font-family: 'Super Ocean', cursive; }
 
 /* ── Wave SVG Divider ─────────────────────────────────── */
