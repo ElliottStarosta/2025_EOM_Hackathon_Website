@@ -7,7 +7,7 @@ import Schedule from './sections/Schedule.jsx'
 import FAQ      from './sections/FAQ.jsx'
 import Contact  from './sections/Contact.jsx'
 import Footer   from './sections/Footer.jsx'
-import Bubbles  from './components/Bubbles.jsx'
+import Bubbles from './components/Bubbles.jsx'
 
 export default function App() {
   return (

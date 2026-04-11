@@ -17,9 +17,9 @@ export default {
         'seafoam':    '#a7f3d0',
       },
       fontFamily: {
-        nature:  ['"Dancing Script"', 'cursive'],
+        nature:  ['"Touch of Nature"', 'cursive'],
         ocean:   ['"Super Ocean"', 'cursive'],
-        body:    ['Rubik', 'sans-serif'],
+        body:    ['"Super Ocean"', 'system-ui', 'sans-serif'],
       },
       animation: {
         'float-slow':   'floatY 6s ease-in-out infinite',
